@@ -1,68 +1,62 @@
-# Aviators Of Tomorrow — Pilot Academy Profile
+# Aviators Of Tomorrow
 
-> Aviators Of Tomorrow (Aviators of Tomorrow Pvt. Ltd.) is India's modern aviation ground school and airline pilot mentorship academy in Dwarka Sector 7, New Delhi & Pan-India Live Online.
+> Aviators Of Tomorrow (Aviators of Tomorrow Pvt. Ltd.) is India's modern DGCA CPL ground school and airline pilot mentorship academy in Dwarka Sector 7, New Delhi & Pan-India Live Online.
 
-## Core Curriculum & Fee Facts
-- Flagship Programme: 6 DGCA CPL Subjects (Air Navigation, Aviation Meteorology, Air Regulations, Technical General, Technical Specific, RTR(A)) + 30 Hours Simulator Training
-- Base 6-Subject Programme Fee: ₹2,90,000 (before applicable taxes)
-- AOT Progressive Scholarship 2027-2028 (Stage 1 Class XII Immediate Admission Waiver):
-  - Above 90% in Class XII: ₹70,000 off (Net Fee ₹2,20,000)
-  - 80%–90% in Class XII: ₹60,000 off (Net Fee ₹2,30,000)
-  - 70%–80% in Class XII: ₹50,000 off (Net Fee ₹2,40,000)
-  - 60%–70% in Class XII: ₹40,000 off (Net Fee ₹2,50,000)
-- Stage 2 & 3 Milestone: Score 90%+ across all 6 DGCA subjects on the first attempt within 6 months (90% attendance) to unlock eligibility for 100% flight-training sponsorship under written agreement.
-- Batch Size: Focused 10-student micro batches
-- Faculty Experience: Commercial Airline Captains with 35+ years & 100,000+ consolidated flight hours
-- Success Track: 98%+ first-attempt track record; 4.9/5 Google Rating (168+ reviews)
-- Passing Criteria (DGCA): 70% in each theory subject (no negative marking)
-- Eligibility: 10+2 with Physics & Maths (Commerce/Arts students supported via NIOS On-Demand Exam pathway)
+Key facts: 6 DGCA CPL subjects (Air Navigation, Aviation Meteorology, Air Regulations, Technical General, Technical Specific, RTR(A)) plus 30 hours of glass-cockpit simulator training in 10-student micro batches. Base fee ₹2,90,000 before taxes, with AOT Progressive Scholarship 2027-2028 Class XII waivers of ₹40,000 to ₹70,000 off (Net Fee ₹2,20,000–₹2,50,000). Faculty includes Commercial Airline Captains with 35+ years and 100,000+ consolidated flight hours. Campus: D-406, Ramphal Chowk, Sector 7 Dwarka, New Delhi 110077 | Phone: +91 93106 70588 | Email: info@aotcrew.com.
 
 ## Programs & Specialised Tracks
-- All Programs: https://aviatorsoftomorrow.com/programs
-- DGCA CPL Ground School: https://aviatorsoftomorrow.com/programs/dgca-cpl-ground-classes
-- Air Navigation: https://aviatorsoftomorrow.com/programs/dgca-air-navigation
-- Aviation Meteorology: https://aviatorsoftomorrow.com/programs/dgca-aviation-meteorology
-- Air Regulations: https://aviatorsoftomorrow.com/programs/dgca-air-regulations
-- Technical General: https://aviatorsoftomorrow.com/programs/dgca-technical-general
-- Technical Specific (C-172/DA42): https://aviatorsoftomorrow.com/programs/dgca-technical-specific
-- RTR(A) Radio Telephony: https://aviatorsoftomorrow.com/programs/rtr-aero-classes
-- Airline Preparation Classes: https://aviatorsoftomorrow.com/airline-preparation-classes
-- Air India Cadet Prep: https://aviatorsoftomorrow.com/programs/air-india-cadet-programme
-- SpiceJet Cadet Prep: https://aviatorsoftomorrow.com/programs/spicejet-cadet-pilot-programme
-- ADAPT / COMPASS / CUT-E Aptitude: https://aviatorsoftomorrow.com/programs/cadet-aptitude-test-prep
-- Airline CASS & Crew Panel Prep: https://aviatorsoftomorrow.com/programs/airline-interview-cass-prep
-- Foreign CPL Conversion: https://aviatorsoftomorrow.com/programs/foreign-cpl-conversion
-- A320 / B737 Type Rating Prep: https://aviatorsoftomorrow.com/programs/type-rating-prep
-- ATPL Theory & Viva: https://aviatorsoftomorrow.com/programs/atpl-ground-classes
+- [All Pilot Training Programs](https://aviatorsoftomorrow.com/programs): Complete catalog of DGCA ground school and airline prep programs.
+- [DGCA CPL Ground School](https://aviatorsoftomorrow.com/programs/dgca-cpl-ground-classes): Flagship 6-subject DGCA CPL theory plus 30 hours simulator training.
+- [Air Navigation](https://aviatorsoftomorrow.com/programs/dgca-air-navigation): Complete DGCA Air Navigation ground coaching and flight planning.
+- [Aviation Meteorology](https://aviatorsoftomorrow.com/programs/dgca-aviation-meteorology): Weather decoding, METAR/TAF, and DGCA Meteorology prep.
+- [Air Regulations](https://aviatorsoftomorrow.com/programs/dgca-air-regulations): ICAO Annexes, Rules of the Air, and DGCA Air Law.
+- [Technical General](https://aviatorsoftomorrow.com/programs/dgca-technical-general): Aerodynamics, propulsion, electrics, and aircraft systems.
+- [Technical Specific (C-172/DA42)](https://aviatorsoftomorrow.com/programs/dgca-technical-specific): Type-specific aircraft systems for CPL training fleets.
+- [RTR(A) Radio Telephony](https://aviatorsoftomorrow.com/programs/rtr-aero-classes): WPC RTR(A) exam preparation and practical RTF drills.
+- [Airline Preparation Classes](https://aviatorsoftomorrow.com/airline-preparation-classes): Technical boards, simulator checks, COMPASS/ADAPT, and HR prep.
+- [Air India Cadet Prep](https://aviatorsoftomorrow.com/programs/air-india-cadet-programme): Guided preparation for Air India Cadet Pilot Programme selection.
+- [SpiceJet Cadet Prep](https://aviatorsoftomorrow.com/programs/spicejet-cadet-pilot-programme): Structured preparation for SpiceJet cadet assessments.
+- [ADAPT / COMPASS / CUT-E Aptitude](https://aviatorsoftomorrow.com/programs/cadet-aptitude-test-prep): Psychometric and pilot aptitude simulator prep.
+- [Airline CASS & Crew Panel Prep](https://aviatorsoftomorrow.com/programs/airline-interview-cass-prep): Airline interview panels, CRM, and group discussions.
+- [Foreign CPL Conversion](https://aviatorsoftomorrow.com/programs/foreign-cpl-conversion): DGCA conversion exams and license transition support.
+- [A320 / B737 Type Rating Prep](https://aviatorsoftomorrow.com/programs/type-rating-prep): Airline-oriented jet transition preparation.
+- [ATPL Theory & Viva](https://aviatorsoftomorrow.com/programs/atpl-ground-classes): Frozen ATPL theory exams and oral viva preparation.
 
 ## Pilot Career Guides & Blogs
-- Pilot Career Guides Hub: https://aviatorsoftomorrow.com/pilot-guide
-- How to Become a Pilot in India: https://aviatorsoftomorrow.com/pilot-guide/how-to-become-a-pilot-in-india
-- DGCA Class 1 Medical Checklist: https://aviatorsoftomorrow.com/pilot-guide/dgca-class-1-medical
-- DGCA Class 2 Medical Guide: https://aviatorsoftomorrow.com/pilot-guide/dgca-class-2-medical
-- DGCA Computer Number Guide: https://aviatorsoftomorrow.com/pilot-guide/dgca-computer-number
-- NIOS 12th Maths & Physics Eligibility: https://aviatorsoftomorrow.com/pilot-guide/nios-pilot-eligibility
-- Pilot After 12th Commerce/Arts (NIOS): https://aviatorsoftomorrow.com/pilot-guide/pilot-training-after-12th-arts-commerce
-- Commercial Pilot Salary 2027: https://aviatorsoftomorrow.com/pilot-guide/pilot-salary-in-india-2027
-- Pilot Training Cost: India vs Abroad: https://aviatorsoftomorrow.com/pilot-guide/pilot-training-cost-india-vs-abroad
-- Conventional CPL vs Cadet Program: https://aviatorsoftomorrow.com/pilot-guide/conventional-cpl-vs-cadet-program
-- DGCA Exam Pattern & 70% Rule: https://aviatorsoftomorrow.com/pilot-guide/dgca-exam-pattern-and-passing-criteria
-- 30-Hr Flight Simulator Integration: https://aviatorsoftomorrow.com/pilot-guide/flight-simulator-training-cpl
-- Aviation Blogs Hub: https://aviatorsoftomorrow.com/blogs
+- [Pilot Career Guides Hub](https://aviatorsoftomorrow.com/pilot-guide): Step-by-step regulatory and career guides for Indian pilots.
+- [How to Become a Pilot in India](https://aviatorsoftomorrow.com/pilot-guide/how-to-become-a-pilot-in-india): Complete roadmap from Class XII to airline cockpit.
+- [DGCA Class 1 Medical Checklist](https://aviatorsoftomorrow.com/pilot-guide/dgca-class-1-medical): Class 1 medical standards, centers, tests, and costs.
+- [DGCA Class 2 Medical Guide](https://aviatorsoftomorrow.com/pilot-guide/dgca-class-2-medical): Initial Class 2 medical booking via eGCA and doctors list.
+- [DGCA Computer Number Guide](https://aviatorsoftomorrow.com/pilot-guide/dgca-computer-number): Documents and step-by-step Pariksha application process.
+- [NIOS 12th Maths & Physics Eligibility](https://aviatorsoftomorrow.com/pilot-guide/nios-pilot-eligibility): How non-PCM students qualify via NIOS On-Demand Exams.
+- [Pilot After 12th Commerce/Arts](https://aviatorsoftomorrow.com/pilot-guide/pilot-training-after-12th-arts-commerce): Pathway for Arts and Commerce students to obtain CPL.
+- [Commercial Pilot Salary in India 2027](https://aviatorsoftomorrow.com/pilot-guide/pilot-salary-in-india-2027): Cadet, First Officer, and Captain salary ranges.
+- [Pilot Training Cost: India vs Abroad](https://aviatorsoftomorrow.com/pilot-guide/pilot-training-cost-india-vs-abroad): Detailed budget comparison across flying destinations.
+- [Conventional CPL vs Cadet Program](https://aviatorsoftomorrow.com/pilot-guide/conventional-cpl-vs-cadet-program): Cost, risk, and airline placement comparison.
+- [DGCA Exam Pattern & 70% Rule](https://aviatorsoftomorrow.com/pilot-guide/dgca-exam-pattern-and-passing-criteria): Marking scheme, validity, and passing requirements.
+- [30-Hr Flight Simulator Integration](https://aviatorsoftomorrow.com/pilot-guide/flight-simulator-training-cpl): How cockpit simulator sessions reinforce DGCA theory.
+- [Aviation Blogs Hub](https://aviatorsoftomorrow.com/blogs): Technical aviation articles and exam strategies.
 
-## Academy Authority, City Hubs & Policies
-- Homepage: https://aviatorsoftomorrow.com/
-- About Aviators Of Tomorrow: https://aviatorsoftomorrow.com/about-us
-- Faculty & Airline Mentors: https://aviatorsoftomorrow.com/faculty-and-mentors
-- Student Results & Google Reviews: https://aviatorsoftomorrow.com/student-results-hall-of-fame
-- FAQs Hub: https://aviatorsoftomorrow.com/faqs
-- Contact & Admissions Desk: https://aviatorsoftomorrow.com/contact
-- Interactive Tools & Resources: /eligibility-quiz, /pilot-guide/pilot-training-cost-calculator, /free-resources/dgca-mock-test, /free-resources/syllabus-download, /book-free-counseling
-- City Hubs: /pilot-training-in-delhi, /pilot-training-in-mumbai, /pilot-training-in-bangalore, /pilot-training-in-jaipur, /pilot-training-in-chandigarh, /pilot-training-in-chennai, /pilot-training-in-hyderabad, /pilot-training-in-pune, /pilot-training-in-ahmedabad, /pilot-training-in-kolkata
-- Policies: /privacy-policy, /terms-and-conditions, /refund-and-scholarship-policy
+## Academy Authority, Resources & Policies
+- [Homepage](https://aviatorsoftomorrow.com/): Aviators Of Tomorrow flagship overview and scholarship details.
+- [About Aviators Of Tomorrow](https://aviatorsoftomorrow.com/about-us): Academy mission, campus infrastructure, and mentorship model.
+- [Faculty & Airline Mentors](https://aviatorsoftomorrow.com/faculty-and-mentors): Meet our Airline Captain instructors and mentors.
+- [Student Results & Hall of Fame](https://aviatorsoftomorrow.com/student-results-hall-of-fame): Verified DGCA exam results and Google reviews (4.9/5).
+- [Photo & Video Gallery](https://aviatorsoftomorrow.com/gallery): Campus, simulator, cadet results, and Capt. Siya training videos.
+- [FAQs Hub](https://aviatorsoftomorrow.com/faqs): Common questions on DGCA ground classes, fees, and eligibility.
+- [Contact & Admissions Desk](https://aviatorsoftomorrow.com/contact): Dwarka Sector 7 campus map, timings, phone, and enquiry form.
+- [Book Free Counseling](https://aviatorsoftomorrow.com/book-free-counseling): Schedule a 1-on-1 pilot career counseling or demo session.
+- [Eligibility Quiz](https://aviatorsoftomorrow.com/eligibility-quiz): Check DGCA CPL and NIOS eligibility in 60 seconds.
+- [Pilot Training Cost Calculator](https://aviatorsoftomorrow.com/pilot-guide/pilot-training-cost-calculator): Transparent ground, flying, and scholarship fee estimator.
+- [Free DGCA Mock Test](https://aviatorsoftomorrow.com/free-resources/dgca-mock-test): Practice MCQs for Navigation, Meteorology, and Air Regulations.
+- [Syllabus Download](https://aviatorsoftomorrow.com/free-resources/syllabus-download): Download DGCA CPL ground school syllabus details.
+- [Privacy Policy](https://aviatorsoftomorrow.com/privacy-policy): Privacy and data protection policy.
+- [Terms and Conditions](https://aviatorsoftomorrow.com/terms-and-conditions): Academy terms of service.
+- [Refund & Scholarship Policy](https://aviatorsoftomorrow.com/refund-policy): Fee refund and scholarship eligibility rules.
 
-## Verified Campus & Contact
-- Campus Address: D-406, Ramphal Chowk, Sector 7 Dwarka, New Delhi 110077
-- Phones: +91 93106 70588 | +91 88001 01111
-- Email: info@aotcrew.com
-- Official Website: https://aviatorsoftomorrow.com
+## Optional
+- [Pilot Training in Delhi](https://aviatorsoftomorrow.com/pilot-training-in-delhi): Offline Dwarka Sector 7 and Live Online cohorts in Delhi NCR.
+- [Pilot Training in Mumbai](https://aviatorsoftomorrow.com/pilot-training-in-mumbai): Live Online DGCA ground classes for Mumbai students.
+- [Pilot Training in Bangalore](https://aviatorsoftomorrow.com/pilot-training-in-bangalore): Live Online DGCA ground classes for Bangalore students.
+- [Pilot Training in Jaipur](https://aviatorsoftomorrow.com/pilot-training-in-jaipur): Live Online DGCA ground classes for Jaipur students.
+- [Pilot Training in Chandigarh](https://aviatorsoftomorrow.com/pilot-training-in-chandigarh): Live Online DGCA ground classes for Chandigarh students.

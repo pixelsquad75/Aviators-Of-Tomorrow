@@ -34,6 +34,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '</llms.txt>; rel="alternate"; type="text/plain"; title="LLM Summary", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {

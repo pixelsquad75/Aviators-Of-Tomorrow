@@ -37,17 +37,11 @@ export async function POST(req: Request) {
       typeof payload[key] === 'string' ? payload[key].trim() : ''
 
     const callerName =
-      strField('student_name') || strField('caller_name') || 'Voice Inbound Lead'
+      strField('student_name') || strField('caller_name') || 'Voice Caller (No Name)'
 
     const rawPhone = strField('mobile') || strField('phone_number')
-    const phone = sanitizeIndianPhone(rawPhone)
-
-    if (!phone) {
-      return NextResponse.json(
-        { error: 'Valid Indian phone number is required.' },
-        { status: 400 }
-      )
-    }
+    const validPhone = sanitizeIndianPhone(rawPhone)
+    const displayPhone = validPhone ?? (rawPhone || 'Not provided')
 
     const streamKey = strField('education') || strField('stream')
     const educationLevel: EducationLevel = STREAM_MAP[streamKey] ?? 'Other'
@@ -59,46 +53,54 @@ export async function POST(req: Request) {
       strField('education') ? `Education: ${strField('education')}` : '',
       strField('learning_goal') ? `Goal: ${strField('learning_goal')}` : '',
       strField('admission_intent') ? `Intent: ${strField('admission_intent')}` : '',
+      strField('duration_seconds') ? `Duration: ${strField('duration_seconds')}s` : '',
+      strField('call_disposition') ? `Disposition: ${strField('call_disposition')}` : '',
       strField('recording_url') ? `Recording: ${strField('recording_url')}` : '',
+      strField('transcript_url') ? `Transcript: ${strField('transcript_url')}` : '',
     ].filter(Boolean)
     const summary = summaryParts.length > 0 ? summaryParts.join(' | ') : null
 
+    const workflowRunId = strField('workflow_run_id') || `voice-${Date.now()}`
+
+    // Persist to Supabase whenever we have a valid Indian phone number
+    let leadId = workflowRunId
+    let persisted = false
     const supabase = createStatelessServerClient()
-    if (!supabase) {
-      return NextResponse.json({ success: true, persisted: false }, { status: 202 })
+    if (supabase && validPhone) {
+      const { data, error } = await supabase
+        .from('leads')
+        .insert({
+          full_name: callerName,
+          whatsapp_number: validPhone,
+          education_level: educationLevel,
+          interested_program: interestedProgram,
+          source: 'dograh_voice_agent',
+          notes: summary,
+          status: 'new',
+        })
+        .select('id')
+        .single()
+
+      if (!error && data) {
+        leadId = data.id
+        persisted = true
+      }
     }
 
-    const { data, error } = await supabase
-      .from('leads')
-      .insert({
-        full_name: callerName,
-        whatsapp_number: phone,
-        education_level: educationLevel,
-        interested_program: interestedProgram,
-        source: 'dograh_voice_agent',
-        notes: summary,
-        status: 'new',
-      })
-      .select('id')
-      .single()
-
-    if (error || !data) {
-      return NextResponse.json({ error: 'Failed to store voice lead.' }, { status: 500 })
-    }
-
+    // Always send email alert for every voice call (even if phone number wasn't provided)
     const emailResult = await sendLeadEmailAlert({
-      id: data.id,
+      id: leadId,
       fullName: callerName,
-      phone,
+      phone: displayPhone,
       educationLevel,
       interestedProgram,
-      source: 'dograh_voice_agent',
+      source: validPhone ? 'dograh_voice_agent' : 'dograh_voice_agent_partial',
     })
 
     return NextResponse.json({
       success: true,
-      persisted: true,
-      leadId: data.id,
+      persisted,
+      leadId,
       emailSent: emailResult.sent,
       emailProvider: emailResult.provider ?? null,
     })
