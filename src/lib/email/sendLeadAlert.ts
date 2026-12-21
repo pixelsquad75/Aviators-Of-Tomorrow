@@ -9,6 +9,14 @@ export interface LeadEmailPayload {
   educationLevel: string
   interestedProgram: string
   source: string
+  city?: string | null
+  summary?: string | null
+  durationSeconds?: string | null
+  callDisposition?: string | null
+  careerGoal?: string | null
+  admissionIntent?: string | null
+  recordingUrl?: string | null
+  transcriptUrl?: string | null
 }
 
 interface SmtpConfig {
@@ -102,7 +110,9 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
   html: string
   text: string
 } {
+  const isVoiceCall = lead.source.startsWith('dograh_voice_agent')
   const waDigits = lead.phone.replace(/\D/g, '')
+  const hasValidPhone = waDigits.length >= 10
   const safeName = escapeHtml(lead.fullName)
   const safePhone = escapeHtml(lead.phone)
   const safeEmail = escapeHtml(lead.email || 'Not provided')
@@ -115,8 +125,62 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
     timeStyle: 'short',
   })
 
-  const subject = `✈️ New Pilot Inquiry: ${lead.fullName} — ${lead.interestedProgram}`
+  const subject = isVoiceCall
+    ? `🎙️ Capt. Siya Call Record: ${lead.fullName} — ${lead.interestedProgram}`
+    : `✈️ New Pilot Inquiry: ${lead.fullName} — ${lead.interestedProgram}`
+  const headerBadge = isVoiceCall
+    ? 'CAPT. SIYA • VOICE CALL RECORD'
+    : 'NEW STUDENT LEAD • ADMISSIONS DESK'
   const logoUrl = `${SITE_CONFIG.url}/images/aot-logo.png`
+
+  const extraRows: string[] = []
+  const addRow = (label: string, valueHtml: string) => {
+    extraRows.push(`
+              <tr>
+                <td style="padding:12px 16px;color:#A1A1AA;font-weight:700;width:145px;border-bottom:1px solid #262626;">${escapeHtml(label)}</td>
+                <td style="padding:12px 16px;color:#F4F4F5;border-bottom:1px solid #262626;">${valueHtml}</td>
+              </tr>`)
+  }
+  if (lead.city) addRow('City / Address', escapeHtml(lead.city))
+  if (lead.durationSeconds) addRow('Call Duration', `${escapeHtml(lead.durationSeconds)} sec`)
+  if (lead.callDisposition) addRow('Call Outcome', escapeHtml(lead.callDisposition))
+  if (lead.careerGoal) addRow('Goal', escapeHtml(lead.careerGoal))
+  if (lead.admissionIntent) addRow('Admission Intent', escapeHtml(lead.admissionIntent))
+  if (lead.summary) addRow('Call Summary', escapeHtml(lead.summary))
+  if (lead.recordingUrl) {
+    const safeRec = escapeHtml(lead.recordingUrl)
+    addRow(
+      'Call Recording',
+      `<a href="${safeRec}" style="color:#38BDF8;text-decoration:none;font-weight:700;">Listen to Recording ↗</a>`
+    )
+  }
+  if (lead.transcriptUrl) {
+    const safeTrans = escapeHtml(lead.transcriptUrl)
+    addRow(
+      'Call Transcript',
+      `<a href="${safeTrans}" style="color:#38BDF8;text-decoration:none;font-weight:700;">Open Transcript ↗</a>`
+    )
+  }
+
+  const phoneHtml = hasValidPhone
+    ? `<a href="https://wa.me/${waDigits}" style="color:#38BDF8;text-decoration:none;">${safePhone}</a>`
+    : `<span style="color:#FBBF24;">${safePhone}</span>`
+
+  const actionButtonsHtml = hasValidPhone
+    ? `
+            <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:20px;">
+              <tr>
+                <td align="center">
+                  <a href="https://wa.me/${waDigits}" style="display:inline-block;background-color:#F59E0B;color:#000000;font-size:14px;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:999px;margin:4px;">
+                    Message on WhatsApp
+                  </a>
+                  <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background-color:#18181B;color:#FFFFFF;border:1px solid #3F3F46;font-size:14px;font-weight:700;text-decoration:none;padding:11px 24px;border-radius:999px;margin:4px;">
+                    Call Student
+                  </a>
+                </td>
+              </tr>
+            </table>`
+    : ''
 
   const html = `
     <div style="margin:0;padding:28px 14px;background-color:#000000;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
@@ -125,7 +189,7 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
           <td style="padding:24px 28px 18px;border-bottom:1px solid #262626;text-align:center;">
             <img src="${logoUrl}" alt="${SITE_CONFIG.name}" height="46" style="display:inline-block;height:46px;width:auto;margin:0 auto 12px;" />
             <p style="margin:0;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#38BDF8;font-weight:800;">
-              NEW STUDENT LEAD • ADMISSIONS DESK
+              ${headerBadge}
             </p>
             <h1 style="margin:8px 0 4px;font-size:24px;line-height:1.25;color:#FFFFFF;font-weight:800;">
               ${safeName}
@@ -141,7 +205,7 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
               <tr>
                 <td style="padding:12px 16px;color:#A1A1AA;font-weight:700;width:145px;border-bottom:1px solid #262626;">WhatsApp / Phone</td>
                 <td style="padding:12px 16px;color:#FFFFFF;font-weight:700;border-bottom:1px solid #262626;">
-                  <a href="https://wa.me/${waDigits}" style="color:#38BDF8;text-decoration:none;">${safePhone}</a>
+                  ${phoneHtml}
                 </td>
               </tr>
               <tr>
@@ -151,7 +215,7 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
               <tr>
                 <td style="padding:12px 16px;color:#A1A1AA;font-weight:700;border-bottom:1px solid #262626;">Education Level</td>
                 <td style="padding:12px 16px;color:#F4F4F5;border-bottom:1px solid #262626;">${safeEdu}</td>
-              </tr>
+              </tr>${extraRows.join('')}
               <tr>
                 <td style="padding:12px 16px;color:#A1A1AA;font-weight:700;border-bottom:1px solid #262626;">Form Source</td>
                 <td style="padding:12px 16px;color:#F4F4F5;border-bottom:1px solid #262626;">${safeSource}</td>
@@ -161,19 +225,7 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
                 <td style="padding:12px 16px;color:#F4F4F5;">${escapeHtml(timestampIst)}</td>
               </tr>
             </table>
-
-            <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:20px;">
-              <tr>
-                <td align="center">
-                  <a href="https://wa.me/${waDigits}" style="display:inline-block;background-color:#F59E0B;color:#000000;font-size:14px;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:999px;margin:4px;">
-                    Message on WhatsApp
-                  </a>
-                  <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background-color:#18181B;color:#FFFFFF;border:1px solid #3F3F46;font-size:14px;font-weight:700;text-decoration:none;padding:11px 24px;border-radius:999px;margin:4px;">
-                    Call Student
-                  </a>
-                </td>
-              </tr>
-            </table>
+            ${actionButtonsHtml}
           </td>
         </tr>
         <tr>
@@ -185,19 +237,27 @@ function buildLeadEmailContent(lead: LeadEmailPayload): {
     </div>
   `.trim()
 
-  const text = [
-    `New Student Lead — ${SITE_CONFIG.name}`,
+  const textLines = [
+    `${isVoiceCall ? 'Capt. Siya Call Record' : 'New Student Lead'} — ${SITE_CONFIG.name}`,
     `Name: ${lead.fullName}`,
-    `WhatsApp: ${lead.phone} (https://wa.me/${waDigits})`,
+    hasValidPhone ? `WhatsApp: ${lead.phone} (https://wa.me/${waDigits})` : `WhatsApp: ${lead.phone}`,
     `Student Email: ${lead.email || 'Not provided'}`,
     `Education: ${lead.educationLevel}`,
+    ...(lead.city ? [`City / Address: ${lead.city}`] : []),
     `Program: ${lead.interestedProgram}`,
+    ...(lead.durationSeconds ? [`Duration: ${lead.durationSeconds}s`] : []),
+    ...(lead.callDisposition ? [`Outcome: ${lead.callDisposition}`] : []),
+    ...(lead.careerGoal ? [`Goal: ${lead.careerGoal}`] : []),
+    ...(lead.admissionIntent ? [`Admission Intent: ${lead.admissionIntent}`] : []),
+    ...(lead.summary ? [`Call Summary: ${lead.summary}`] : []),
+    ...(lead.recordingUrl ? [`Recording: ${lead.recordingUrl}`] : []),
+    ...(lead.transcriptUrl ? [`Transcript: ${lead.transcriptUrl}`] : []),
     `Source: ${lead.source}`,
     `Time (IST): ${timestampIst}`,
     `Lead ID: ${lead.id}`,
-  ].join('\n')
+  ]
 
-  return { subject, html, text }
+  return { subject, html, text: textLines.join('\n') }
 }
 
 /**

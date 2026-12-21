@@ -12,6 +12,34 @@ const STREAM_MAP: Record<string, EducationLevel> = {
   CPL_Holder: 'CPL_Holder',
 }
 
+function toCleanString(value: unknown): string {
+  if (typeof value === 'string') {
+    const trimmed = value.trim()
+    if (!trimmed || /^\{\{.*\}\}$/.test(trimmed)) return ''
+    return trimmed
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return String(value)
+  }
+  return ''
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null
+}
+
+function pickField(sources: Record<string, unknown>[], keys: string[]): string {
+  for (const source of sources) {
+    for (const key of keys) {
+      const val = toCleanString(source[key])
+      if (val) return val
+    }
+  }
+  return ''
+}
+
 export async function POST(req: Request) {
   try {
     const expectedSecret = process.env.DOGRAH_WEBHOOK_SECRET
@@ -33,34 +61,69 @@ export async function POST(req: Request) {
     }
 
     const payload = (await req.json()) as Record<string, unknown>
-    const strField = (key: string): string =>
-      typeof payload[key] === 'string' ? payload[key].trim() : ''
+    const sources: Record<string, unknown>[] = [
+      payload,
+      asRecord(payload.gathered_context),
+      asRecord(payload.extracted_data),
+      asRecord(payload.variables),
+      asRecord(payload.call_data),
+      asRecord(payload.data),
+      asRecord(payload.cost_info),
+    ].filter((s): s is Record<string, unknown> => s !== null)
 
-    const callerName =
-      strField('student_name') || strField('caller_name') || 'Voice Caller (No Name)'
+    const rawName = pickField(sources, [
+      'student_name',
+      'caller_name',
+      'full_name',
+      'name',
+      'user_name',
+    ])
+    const callerName = rawName || 'Voice Caller (No Name)'
 
-    const rawPhone = strField('mobile') || strField('phone_number')
+    const rawPhone = pickField(sources, [
+      'mobile',
+      'phone_number',
+      'phone',
+      'whatsapp_number',
+      'contact_number',
+      'number',
+    ])
     const validPhone = sanitizeIndianPhone(rawPhone)
     const displayPhone = validPhone ?? (rawPhone || 'Not provided')
 
-    const streamKey = strField('education') || strField('stream')
+    const studentEmail = pickField(sources, ['email', 'student_email', 'user_email']) || null
+    const city = pickField(sources, ['city', 'address', 'location', 'state']) || null
+    const streamKey = pickField(sources, ['education', 'qualification', 'stream', 'education_level'])
     const educationLevel: EducationLevel = STREAM_MAP[streamKey] ?? 'Other'
-    const interestedProgram = strField('course_interest') || 'Inbound Voice Call'
+    const interestedProgram =
+      pickField(sources, ['course_interest', 'interested_program', 'course', 'program']) ||
+      'Inbound Voice Call'
+
+    const learningGoal = pickField(sources, ['learning_goal', 'goal'])
+    const careerGoal = pickField(sources, ['career_goal'])
+    const admissionIntent = pickField(sources, ['admission_intent', 'intent'])
+    const enquirySummary = pickField(sources, ['enquiry_summary', 'summary', 'call_summary', 'notes'])
+    const durationSeconds = pickField(sources, ['duration_seconds', 'call_duration_seconds', 'duration'])
+    const callDisposition = pickField(sources, ['call_disposition', 'disposition', 'status'])
+    const recordingUrl = pickField(sources, ['recording_url', 'recording']) || null
+    const transcriptUrl = pickField(sources, ['transcript_url', 'transcript']) || null
 
     const summaryParts = [
-      strField('enquiry_summary') || strField('summary'),
-      strField('city') ? `City: ${strField('city')}` : '',
-      strField('education') ? `Education: ${strField('education')}` : '',
-      strField('learning_goal') ? `Goal: ${strField('learning_goal')}` : '',
-      strField('admission_intent') ? `Intent: ${strField('admission_intent')}` : '',
-      strField('duration_seconds') ? `Duration: ${strField('duration_seconds')}s` : '',
-      strField('call_disposition') ? `Disposition: ${strField('call_disposition')}` : '',
-      strField('recording_url') ? `Recording: ${strField('recording_url')}` : '',
-      strField('transcript_url') ? `Transcript: ${strField('transcript_url')}` : '',
+      enquirySummary,
+      city ? `City/Address: ${city}` : '',
+      streamKey ? `Education: ${streamKey}` : '',
+      learningGoal ? `Goal: ${learningGoal}` : '',
+      careerGoal ? `Career Goal: ${careerGoal}` : '',
+      admissionIntent ? `Intent: ${admissionIntent}` : '',
+      durationSeconds ? `Duration: ${durationSeconds}s` : '',
+      callDisposition ? `Disposition: ${callDisposition}` : '',
+      recordingUrl ? `Recording: ${recordingUrl}` : '',
+      transcriptUrl ? `Transcript: ${transcriptUrl}` : '',
     ].filter(Boolean)
     const summary = summaryParts.length > 0 ? summaryParts.join(' | ') : null
 
-    const workflowRunId = strField('workflow_run_id') || `voice-${Date.now()}`
+    const workflowRunId =
+      pickField(sources, ['workflow_run_id', 'run_id', 'call_id']) || `voice-${Date.now()}`
 
     // Persist to Supabase whenever we have a valid Indian phone number
     let leadId = workflowRunId
@@ -92,9 +155,18 @@ export async function POST(req: Request) {
       id: leadId,
       fullName: callerName,
       phone: displayPhone,
-      educationLevel,
+      email: studentEmail,
+      educationLevel: streamKey || educationLevel,
       interestedProgram,
       source: validPhone ? 'dograh_voice_agent' : 'dograh_voice_agent_partial',
+      city,
+      summary: enquirySummary || null,
+      durationSeconds: durationSeconds || null,
+      callDisposition: callDisposition || null,
+      careerGoal: [learningGoal, careerGoal].filter(Boolean).join(' • ') || null,
+      admissionIntent: admissionIntent || null,
+      recordingUrl,
+      transcriptUrl,
     })
 
     return NextResponse.json({
@@ -103,6 +175,14 @@ export async function POST(req: Request) {
       leadId,
       emailSent: emailResult.sent,
       emailProvider: emailResult.provider ?? null,
+      captured: {
+        hasName: Boolean(rawName),
+        hasPhone: Boolean(rawPhone),
+        hasCity: Boolean(city),
+        hasEducation: Boolean(streamKey),
+        hasSummary: Boolean(enquirySummary),
+        topLevelKeys: Object.keys(payload),
+      },
     })
   } catch {
     return NextResponse.json({ error: 'Invalid webhook payload.' }, { status: 400 })
