@@ -33,13 +33,13 @@ export async function POST(req: Request) {
     }
 
     const payload = (await req.json()) as Record<string, unknown>
-    const callerName =
-      typeof payload.caller_name === 'string' && payload.caller_name.trim()
-        ? payload.caller_name.trim()
-        : 'Voice Inbound Lead'
+    const strField = (key: string): string =>
+      typeof payload[key] === 'string' ? payload[key].trim() : ''
 
-    const rawPhone =
-      typeof payload.phone_number === 'string' ? payload.phone_number : ''
+    const callerName =
+      strField('student_name') || strField('caller_name') || 'Voice Inbound Lead'
+
+    const rawPhone = strField('mobile') || strField('phone_number')
     const phone = sanitizeIndianPhone(rawPhone)
 
     if (!phone) {
@@ -49,9 +49,19 @@ export async function POST(req: Request) {
       )
     }
 
-    const streamKey = typeof payload.stream === 'string' ? payload.stream : ''
+    const streamKey = strField('education') || strField('stream')
     const educationLevel: EducationLevel = STREAM_MAP[streamKey] ?? 'Other'
-    const summary = typeof payload.summary === 'string' ? payload.summary : null
+    const interestedProgram = strField('course_interest') || 'Inbound Voice Call'
+
+    const summaryParts = [
+      strField('enquiry_summary') || strField('summary'),
+      strField('city') ? `City: ${strField('city')}` : '',
+      strField('education') ? `Education: ${strField('education')}` : '',
+      strField('learning_goal') ? `Goal: ${strField('learning_goal')}` : '',
+      strField('admission_intent') ? `Intent: ${strField('admission_intent')}` : '',
+      strField('recording_url') ? `Recording: ${strField('recording_url')}` : '',
+    ].filter(Boolean)
+    const summary = summaryParts.length > 0 ? summaryParts.join(' | ') : null
 
     const supabase = createStatelessServerClient()
     if (!supabase) {
@@ -64,7 +74,7 @@ export async function POST(req: Request) {
         full_name: callerName,
         whatsapp_number: phone,
         education_level: educationLevel,
-        interested_program: 'Inbound Voice Call',
+        interested_program: interestedProgram,
         source: 'dograh_voice_agent',
         notes: summary,
         status: 'new',
@@ -81,7 +91,7 @@ export async function POST(req: Request) {
       fullName: callerName,
       phone,
       educationLevel,
-      interestedProgram: 'Inbound Voice Call',
+      interestedProgram,
       source: 'dograh_voice_agent',
     })
 

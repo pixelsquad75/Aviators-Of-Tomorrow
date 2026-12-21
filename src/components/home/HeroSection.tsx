@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Headset,
   Mic,
+  PhoneOff,
   Play,
   RotateCcw,
   Star,
@@ -16,26 +17,31 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { openDemoBookingModal } from '@/components/ui/DemoBookingModal'
 import { GoldCtaButton } from '@/components/ui/GoldCtaButton'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
-import { openPilotCounselorVoice } from '@/components/voice/DograhVoiceWidget'
+import {
+  endPilotCounselorVoice,
+  openPilotCounselorVoice,
+  VOICE_STATUS_EVENT,
+  type DograhCallStatus,
+} from '@/components/voice/DograhVoiceWidget'
 import { SITE_CONFIG } from '@/lib/constants/site'
 import { useSectionVisibility } from '@/lib/hooks/useSectionVisibility'
 import { buildWhatsAppLink } from '@/lib/utils'
 
-const SUGGESTED_QUESTIONS = [
-  'Can I become a pilot without Maths in 12th?',
-  'How does the Class XII Scholarship work?',
-  'How to prepare for IndiGo & Air India CPP?',
-]
-
-/**
- * PixelSquad-style asymmetric Hero section with desktop/mobile video stage,
- * 3-KPI trust strip, floating AI Pilot Counselor widget, and Career Guidance bar.
- */
 export function HeroSection() {
   const { ref: sectionRef, isVisible } = useSectionVisibility<HTMLElement>(0.2)
   const desktopVideoRef = useRef<HTMLVideoElement>(null)
   const mobileVideoRef = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(true)
+  const [voiceStatus, setVoiceStatus] = useState<DograhCallStatus>('idle')
+
+  useEffect(() => {
+    const onStatus = (event: Event) => {
+      const status = (event as CustomEvent<{ status?: DograhCallStatus }>).detail?.status
+      if (status) setVoiceStatus(status)
+    }
+    window.addEventListener(VOICE_STATUS_EVENT, onStatus)
+    return () => window.removeEventListener(VOICE_STATUS_EVENT, onStatus)
+  }, [])
 
   const syncSingleActiveVideo = useCallback(
     (nextMuted: boolean) => {
@@ -313,9 +319,19 @@ export function HeroSection() {
           </div>
 
           {/* Right Floating Interactive Pilot Counselor Card */}
-          <div className="hidden lg:col-span-6 lg:-mt-5 lg:flex lg:justify-end lg:self-start">
-            <div className="w-full max-w-[360px] rounded-3xl border border-slate-200 bg-white/95 p-5 shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div className="hidden lg:col-span-6 lg:mt-[30px] lg:flex lg:justify-end lg:self-start">
+            <div className="relative w-full max-w-[360px]">
+              {/* Soft Ambient Orbs Behind Card so Frosted Glass Blur Pops Visibly */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 rounded-full bg-sky-400/35 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-6 -left-6 h-36 w-36 rounded-full bg-amber-400/30 blur-2xl"
+              />
+              <div className="relative w-full rounded-3xl border border-white/90 bg-gradient-to-br from-white/55 via-sky-50/40 to-white/35 p-5 shadow-[0_24px_60px_rgba(10,25,47,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] ring-1 ring-sky-200/60 backdrop-blur-2xl">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-900/10 pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="relative h-10 w-10 overflow-hidden rounded-full border border-amber-400">
                     <Image
@@ -338,47 +354,174 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                  Ready to talk
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
+                    voiceStatus === 'connected'
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                      : voiceStatus === 'connecting'
+                        ? 'border-amber-300 bg-amber-50 text-amber-800'
+                        : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      voiceStatus === 'connected'
+                        ? 'animate-ping bg-emerald-500'
+                        : voiceStatus === 'connecting'
+                          ? 'animate-pulse bg-amber-500'
+                          : 'bg-emerald-500'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {voiceStatus === 'connected'
+                    ? 'Live • Mic Active'
+                    : voiceStatus === 'connecting'
+                      ? 'Connecting...'
+                      : 'Ready to talk'}
                 </span>
               </div>
 
+              {/* Deep Dark-Blue Sapphire Revolving Glass AI Orb (Transparent Background, Same h-20 Height) */}
               <div className="mt-4 flex flex-col items-center text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-sky-700">
-                  <Mic className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
-                  Start a live pilot counseling conversation on courses, fees &amp; Class XII
-                  scholarships.
-                </p>
-              </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    voiceStatus === 'connected' || voiceStatus === 'connecting'
+                      ? endPilotCounselorVoice()
+                      : openPilotCounselorVoice()
+                  }
+                  aria-label={
+                    voiceStatus === 'connected' || voiceStatus === 'connecting'
+                      ? 'End Voice Conversation'
+                      : 'Start Voice Conversation with Capt. Siya'
+                  }
+                  className={`group relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                    voiceStatus === 'connected' || voiceStatus === 'connecting'
+                      ? 'aot-orb-active'
+                      : ''
+                  }`}
+                >
+                  {/* Deep Navy / Sapphire Glass Sphere Core */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full"
+                    style={{
+                      background:
+                        voiceStatus === 'connected'
+                          ? 'radial-gradient(circle at 32% 26%, #38BDF8 0%, #0284C7 28%, #0F766E 62%, #06283D 100%)'
+                          : voiceStatus === 'connecting'
+                            ? 'radial-gradient(circle at 32% 26%, #7DD3FC 0%, #0C4A6E 38%, #0A192F 72%, #040B16 100%)'
+                            : 'radial-gradient(circle at 32% 26%, #1D4ED8 0%, #0C2D57 36%, #0A192F 70%, #040B16 100%)',
+                    }}
+                  />
 
-              <div className="mt-4 space-y-2">
-                <p className="text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-600">
-                  Suggested Questions
-                </p>
-                {SUGGESTED_QUESTIONS.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => openPilotCounselorVoice(q)}
-                    className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-left text-xs font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/60"
+                  {/* Smooth Swirling Cyan / Sapphire Silk Aura 1 */}
+                  <span
+                    aria-hidden="true"
+                    className="aot-orb-layer-1 absolute -inset-3 rounded-full opacity-90 blur-[5px]"
+                    style={{
+                      background:
+                        voiceStatus === 'connected'
+                          ? 'conic-gradient(from 0deg, transparent 0deg, rgba(52,211,153,0.95) 60deg, transparent 130deg, rgba(56,189,248,0.9) 220deg, transparent 290deg, rgba(255,255,255,0.75) 335deg, transparent 360deg)'
+                          : voiceStatus === 'connecting'
+                            ? 'conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,0.95) 60deg, transparent 130deg, rgba(56,189,248,0.85) 220deg, transparent 290deg, rgba(255,255,255,0.75) 335deg, transparent 360deg)'
+                            : 'conic-gradient(from 0deg, transparent 0deg, rgba(56,189,248,0.95) 55deg, transparent 125deg, rgba(59,130,246,0.85) 215deg, transparent 285deg, rgba(186,230,253,0.85) 335deg, transparent 360deg)',
+                    }}
+                  />
+
+                  {/* Counter-Rotating Luminous Silk Highlight 2 */}
+                  <span
+                    aria-hidden="true"
+                    className="aot-orb-layer-2 absolute -inset-1 rounded-full opacity-80 blur-[4px]"
+                    style={{
+                      background:
+                        voiceStatus === 'connected'
+                          ? 'conic-gradient(from 140deg, transparent 0deg, rgba(167,243,208,0.9) 40deg, transparent 100deg, rgba(14,165,233,0.7) 210deg, transparent 280deg)'
+                          : voiceStatus === 'connecting'
+                            ? 'conic-gradient(from 140deg, transparent 0deg, rgba(254,240,138,0.9) 40deg, transparent 100deg, rgba(245,158,11,0.75) 210deg, transparent 280deg)'
+                            : 'conic-gradient(from 140deg, transparent 0deg, rgba(251,191,36,0.8) 38deg, transparent 105deg, rgba(14,165,233,0.85) 215deg, transparent 290deg, rgba(224,242,254,0.8) 340deg)',
+                    }}
+                  />
+
+                  {/* Delicate Fading Internal Silk Arcs */}
+                  <svg
+                    viewBox="0 0 80 80"
+                    aria-hidden="true"
+                    className="aot-orb-layer-3 absolute inset-0 h-full w-full"
                   >
-                    <span>{q}</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-700" aria-hidden="true" />
-                  </button>
-                ))}
+                    <defs>
+                      <linearGradient id="aotSilkArc1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="50%" stopColor="#E0F2FE" stopOpacity="0.95" />
+                        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+                      </linearGradient>
+                      <linearGradient id="aotSilkArc2" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
+                        <stop
+                          offset="50%"
+                          stopColor={
+                            voiceStatus === 'connected'
+                              ? '#6EE7B7'
+                              : voiceStatus === 'connecting'
+                                ? '#FDE68A'
+                                : '#7DD3FC'
+                          }
+                          stopOpacity="0.85"
+                        />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M 8 44 Q 40 6 72 36"
+                      fill="none"
+                      stroke="url(#aotSilkArc1)"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M 10 34 Q 40 72 70 42"
+                      fill="none"
+                      stroke="url(#aotSilkArc2)"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  {/* Crisp Spherical Glass Gloss + Inner Rim */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full border border-sky-200/50"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 28% 20%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.12) 26%, rgba(255,255,255,0) 52%), radial-gradient(circle at 50% 88%, rgba(56,189,248,0.35) 0%, rgba(56,189,248,0) 45%)',
+                    }}
+                  />
+                </button>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
+                  Live pilot counseling on courses, fees &amp; Class XII scholarships.
+                </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => openPilotCounselorVoice()}
-                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cockpit-navy via-cockpit-deep to-aviation-sky px-4 text-sm font-bold text-white shadow-lg transition-all hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/60"
-              >
-                <Mic className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                <span>Start Voice Conversation</span>
-              </button>
+              {voiceStatus === 'connected' || voiceStatus === 'connecting' ? (
+                <button
+                  type="button"
+                  onClick={() => endPilotCounselorVoice()}
+                  className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-rose-300/60 bg-rose-600/85 px-4 text-sm font-bold text-white shadow-[0_10px_28px_rgba(225,29,72,0.28),inset_0_1px_1px_rgba(255,255,255,0.35)] backdrop-blur-xl transition-all hover:bg-rose-600/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                >
+                  <PhoneOff className="h-4 w-4" aria-hidden="true" />
+                  <span>End Voice Conversation</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openPilotCounselorVoice()}
+                  className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-amber-200/90 bg-gradient-to-r from-amber-400/85 via-amber-400/80 to-yellow-300/85 px-4 text-sm font-extrabold text-cockpit-navy shadow-[0_12px_30px_rgba(245,158,11,0.35),inset_0_1px_1px_rgba(255,255,255,0.75)] backdrop-blur-xl transition-all hover:from-amber-400/95 hover:to-yellow-300/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
+                >
+                  <Mic className="h-4 w-4 text-cockpit-navy" aria-hidden="true" />
+                  <span>Start Voice Conversation</span>
+                </button>
+              )}
+              </div>
             </div>
           </div>
         </div>

@@ -92,3 +92,56 @@ video::cue {
 video::-webkit-media-text-track-container {
   display: none !important;
 }
+
+@keyframes aot-orb-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aot-orb-spin-reverse {
+  0% {
+    transform: rotate(360deg) scale(1.06);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.96);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+
+.aot-orb-layer-1 {
+  animation: aot-orb-spin 7s linear infinite;
+}
+
+.aot-orb-layer-2 {
+  animation: aot-orb-spin-reverse 5.5s ease-in-out infinite;
+}
+
+.aot-orb-layer-3 {
+  animation: aot-orb-spin 4s linear infinite reverse;
+}
+
+.aot-orb-active .aot-orb-layer-1 {
+  animation-duration: 3s;
+}
+
+.aot-orb-active .aot-orb-layer-2 {
+  animation-duration: 2.2s;
+}
+
+.aot-orb-active .aot-orb-layer-3 {
+  animation-duration: 1.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aot-orb-layer-1,
+  .aot-orb-layer-2,
+  .aot-orb-layer-3 {
+    animation: none;
+  }
+}
