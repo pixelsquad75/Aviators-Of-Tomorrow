@@ -12,6 +12,67 @@ const STREAM_MAP: Record<string, EducationLevel> = {
   CPL_Holder: 'CPL_Holder',
 }
 
+const DEVANAGARI_CONSONANTS: Record<string, string> = {
+  क: 'k', ख: 'kh', ग: 'g', घ: 'gh', ङ: 'n',
+  च: 'ch', छ: 'chh', ज: 'j', झ: 'jh', ञ: 'n',
+  ट: 't', ठ: 'th', ड: 'd', ढ: 'dh', ण: 'n',
+  त: 't', थ: 'th', द: 'd', ध: 'dh', न: 'n',
+  प: 'p', फ: 'ph', ब: 'b', भ: 'bh', म: 'm',
+  य: 'y', र: 'r', ल: 'l', व: 'v', श: 'sh',
+  ष: 'sh', स: 's', ह: 'h', ळ: 'l',
+  क़: 'q', ख़: 'kh', ग़: 'gh', ज़: 'z', ड़: 'r', ढ़: 'rh', फ़: 'f',
+}
+
+const DEVANAGARI_VOWELS: Record<string, string> = {
+  अ: 'a', आ: 'aa', इ: 'i', ई: 'ee', उ: 'u', ऊ: 'oo',
+  ऋ: 'ri', ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au',
+}
+
+const DEVANAGARI_MATRAS: Record<string, string> = {
+  'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u',
+  'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au',
+  'ं': 'n', 'ँ': 'n', 'ः': 'h',
+}
+
+function transliterateDevanagari(input: string): string {
+  if (!/[\u0900-\u097F]/.test(input)) return input
+
+  const words = input.split(/(\s+)/)
+  return words
+    .map((word) => {
+      if (!/[\u0900-\u097F]/.test(word)) return word
+      let out = ''
+      const chars = Array.from(word)
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i]
+        const next = chars[i + 1]
+        const withNukta = next === '़' ? `${ch}${next}` : ch
+        const hasNukta = withNukta !== ch
+
+        if (DEVANAGARI_CONSONANTS[withNukta]) {
+          out += DEVANAGARI_CONSONANTS[withNukta]
+          if (hasNukta) i++
+          const after = chars[i + 1]
+          if (after === '्') {
+            i++
+          } else if (after && DEVANAGARI_MATRAS[after] !== undefined) {
+            // Let the matra be handled next
+          } else if (after && /[\u0900-\u097F]/.test(after)) {
+            out += 'a'
+          }
+        } else if (DEVANAGARI_VOWELS[ch]) {
+          out += DEVANAGARI_VOWELS[ch]
+        } else if (DEVANAGARI_MATRAS[ch] !== undefined) {
+          out += DEVANAGARI_MATRAS[ch]
+        } else if (ch !== '्' && ch !== '़') {
+          out += ch
+        }
+      }
+      return out ? out.charAt(0).toUpperCase() + out.slice(1) : ''
+    })
+    .join('')
+}
+
 function toCleanString(value: unknown): string {
   if (typeof value === 'string') {
     const trimmed = value.trim()
@@ -71,13 +132,15 @@ export async function POST(req: Request) {
       asRecord(payload.cost_info),
     ].filter((s): s is Record<string, unknown> => s !== null)
 
-    const rawName = pickField(sources, [
-      'student_name',
-      'caller_name',
-      'full_name',
-      'name',
-      'user_name',
-    ])
+    const rawName = transliterateDevanagari(
+      pickField(sources, [
+        'student_name',
+        'caller_name',
+        'full_name',
+        'name',
+        'user_name',
+      ])
+    )
     const callerName = rawName || 'Voice Caller (No Name)'
 
     const rawPhone = pickField(sources, [
@@ -92,12 +155,14 @@ export async function POST(req: Request) {
     const displayPhone = validPhone ?? (rawPhone || 'Not provided')
 
     const studentEmail = pickField(sources, ['email', 'student_email', 'user_email']) || null
-    const city = pickField(sources, ['city', 'address', 'location', 'state']) || null
+    const rawCity = pickField(sources, ['city', 'address', 'location', 'state'])
+    const city = rawCity ? transliterateDevanagari(rawCity) : null
     const streamKey = pickField(sources, ['education', 'qualification', 'stream', 'education_level'])
     const educationLevel: EducationLevel = STREAM_MAP[streamKey] ?? 'Other'
     const interestedProgram =
-      pickField(sources, ['course_interest', 'interested_program', 'course', 'program']) ||
-      'Inbound Voice Call'
+      transliterateDevanagari(
+        pickField(sources, ['course_interest', 'interested_program', 'course', 'program'])
+      ) || 'Inbound Voice Call'
 
     const learningGoal = pickField(sources, ['learning_goal', 'goal'])
     const careerGoal = pickField(sources, ['career_goal'])
