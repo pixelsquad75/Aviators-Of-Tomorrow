@@ -236,21 +236,22 @@ export function buildGuideArticleSchema(guide: {
 
 export const VIDEO_CATALOG = {
   hero: {
-    name: 'Capt. Siya — DGCA Navigation Intensive Crash Course & Practical Simulator Training',
+    name: 'Capt. Siya — Welcome to Aviators Of Tomorrow | DGCA Ground School & Airline Pilot Foundation',
     description:
-      'Capt. Siya explains how Aviators Of Tomorrow turns complex DGCA Navigation concepts into practical simulator mastery with 10-student micro batches and Money Back Guarantee.',
+      'Capt. Siya welcomes aspiring pilots to Aviators Of Tomorrow, covering all 6 DGCA subjects, practical simulator cockpit training, Cadet Pilot preparation (ADAPT, COMPASS, Cut-E, CRM, GD & airline interviews), and focused 10-student micro batches.',
     contentPath: '/videos/aot-hero.mp4',
     thumbnailPath: '/videos/aot-hero-poster.webp',
     captionPath: '/videos/aot-hero.vtt',
-    durationIso: 'PT48S',
-    durationSeconds: 48,
-    uploadDate: '2026-12-18T15:00:00+05:30',
+    durationIso: 'PT1M38S',
+    durationSeconds: 98,
+    uploadDate: '2026-12-22T21:00:00+05:30',
     transcript:
-      'Ek minute — Navigation clear nahi ho pa raha to use padhne ka tarika badlo yaar. Different institutes ke woh students jo 1-2 attempt fail ho chuke the, AOT ke NIC Navigation Intensive Crash Course join karke pass ho gaye. AOT mein hum concepts itne simple bana dete hain ki theory mein struggle karne wala student bhi simulator par practical application se concept master kar sakta hai. We know how to do it, aur humein apni teaching par itna confidence hai ki agar aapka Navigation pass nahi hua to fees wapas — Yes, Money Back Guarantee. Humein bas aapki sincerity aur Navigation clear karne ki niyat chahiye. 40 days, ek mission — Mission Navigation! Intent aapka, mission hamara.',
+      "Hello, I'm Captain Siya, and it's my pleasure to welcome you to Aviators Of Tomorrow. If you are dreaming of becoming an airline pilot, here's something you should know. Your journey doesn't begin in the cockpit. It begins with the right foundation, in a quality ground class. At AOT, we don't believe in simply preparing you to clear DGCA examinations. We believe in building strong aviation fundamentals that shape confident, knowledgeable, and responsible pilots. Our structured ground school program covers all six DGCA subjects. But learning here goes beyond classroom lectures. What you study, you practice in the simulator cockpit. That's how we connect theory with practical understanding. Right in the ground class, you also get exposure to cadet pilot programs, CRM and psychometry, GD, ADAPT, COMPASS, Cut-E, and airline interviews. We keep our batches strictly limited to a maximum of 10 students, because we believe you deserve individual attention. Our ambition isn't simply to make you a CPL holder. It's to prepare you to become an employable, airline-ready pilot. So dream big, prepare right, and never compromise on the foundation of your flying career. I'm Captain Siya, and on behalf of the entire team at Aviators Of Tomorrow, I welcome you aboard AOT. Where tomorrow's pilots begin their journey today. See you in the cockpit. All the best!",
     clips: [
-      { name: 'Why Navigation Requires Practical Approach', startOffset: 0, endOffset: 13 },
-      { name: 'Simulator Practical Application & Concept Mastery', startOffset: 13, endOffset: 22 },
-      { name: '40-Day Mission Navigation & Money Back Guarantee', startOffset: 22, endOffset: 48 },
+      { name: 'Welcome & Why Ground School Foundation Matters', startOffset: 0, endOffset: 31 },
+      { name: 'All 6 DGCA Subjects & Simulator Cockpit Practice', startOffset: 31, endOffset: 47 },
+      { name: 'Cadet Pilot Prep: ADAPT, COMPASS, Cut-E & Interviews', startOffset: 47, endOffset: 60 },
+      { name: '10-Student Micro Batches & Airline-Ready Training', startOffset: 60, endOffset: 98 },
     ],
   },
   simulator: {

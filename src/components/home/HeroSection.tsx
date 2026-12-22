@@ -37,11 +37,22 @@ export function HeroSection() {
   useEffect(() => {
     const onStatus = (event: Event) => {
       const status = (event as CustomEvent<{ status?: DograhCallStatus }>).detail?.status
-      if (status) setVoiceStatus(status)
+      if (status) {
+        setVoiceStatus(status)
+        if (status === 'connecting' || status === 'connected') {
+          setMuted(true)
+          desktopVideoRef.current?.pause()
+          mobileVideoRef.current?.pause()
+          if (desktopVideoRef.current) desktopVideoRef.current.muted = true
+          if (mobileVideoRef.current) mobileVideoRef.current.muted = true
+        }
+      }
     }
     window.addEventListener(VOICE_STATUS_EVENT, onStatus)
     return () => window.removeEventListener(VOICE_STATUS_EVENT, onStatus)
   }, [])
+
+  const isVoiceCallActive = voiceStatus === 'connecting' || voiceStatus === 'connected'
 
   const syncSingleActiveVideo = useCallback(
     (nextMuted: boolean) => {
@@ -55,15 +66,15 @@ export function HeroSection() {
         inactive.pause()
       }
       if (active) {
-        active.muted = nextMuted
-        if (!isVisible) {
+        active.muted = isVoiceCallActive ? true : nextMuted
+        if (!isVisible || isVoiceCallActive) {
           active.pause()
         } else if (active.paused) {
           active.play().catch(() => undefined)
         }
       }
     },
-    [isVisible]
+    [isVisible, isVoiceCallActive]
   )
 
   useEffect(() => {
@@ -122,7 +133,7 @@ export function HeroSection() {
     <section ref={sectionRef} className="relative overflow-hidden bg-white lg:min-h-[800px]">
       {/* Centered Full-Screen Background Video Stage (~90% scale with 4-sided circular white radial vignette) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[165px] top-[72px] z-0 hidden overflow-hidden lg:flex lg:items-end lg:justify-center">
-        <div className="relative aspect-video h-full max-w-[90%]">
+        <div className="relative aspect-video h-full max-w-[90%] translate-x-[50px]">
           <video
             ref={desktopVideoRef}
             src="/videos/aot-hero.mp4"
@@ -154,7 +165,7 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-[1480px] px-4 pb-10 pt-24 sm:px-6 md:pt-32 lg:px-8 lg:pb-12 lg:pt-36">
-        <div className="pointer-events-auto absolute bottom-[170px] right-8 z-30 hidden items-center gap-2.5 lg:flex xl:right-[420px]">
+        <div className="pointer-events-auto absolute bottom-[135px] right-[282px] z-[35] hidden items-center gap-2.5 lg:flex xl:right-[670px]">
           <button
             type="button"
             onClick={toggleMute}

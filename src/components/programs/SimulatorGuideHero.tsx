@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { ProgramActionButtons } from '@/components/ui/ProgramActionButtons'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
+import { VOICE_STATUS_EVENT, type DograhCallStatus } from '@/components/voice/DograhVoiceWidget'
 import { SITE_CONFIG } from '@/lib/constants/site'
 import { useSectionVisibility } from '@/lib/hooks/useSectionVisibility'
 import { buildWhatsAppLink } from '@/lib/utils'
@@ -20,6 +21,29 @@ export function SimulatorGuideHero({ guide }: { guide: PilotGuidePage }) {
   const desktopVideoRef = useRef<HTMLVideoElement>(null)
   const mobileVideoRef = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(true)
+  const [voiceActive, setVoiceActive] = useState(false)
+
+  useEffect(() => {
+    const onStatus = (event: Event) => {
+      const status = (event as CustomEvent<{ status?: DograhCallStatus }>).detail?.status
+      if (!status) return
+      const activeCall = status === 'connecting' || status === 'connected'
+      setVoiceActive(activeCall)
+      if (activeCall) {
+        setMuted(true)
+        if (desktopVideoRef.current) {
+          desktopVideoRef.current.muted = true
+          desktopVideoRef.current.pause()
+        }
+        if (mobileVideoRef.current) {
+          mobileVideoRef.current.muted = true
+          mobileVideoRef.current.pause()
+        }
+      }
+    }
+    window.addEventListener(VOICE_STATUS_EVENT, onStatus)
+    return () => window.removeEventListener(VOICE_STATUS_EVENT, onStatus)
+  }, [])
 
   const syncSingleActiveVideo = useCallback(
     (nextMuted: boolean) => {
@@ -33,15 +57,15 @@ export function SimulatorGuideHero({ guide }: { guide: PilotGuidePage }) {
         inactive.pause()
       }
       if (active) {
-        active.muted = nextMuted
-        if (!isVisible) {
+        active.muted = voiceActive ? true : nextMuted
+        if (!isVisible || voiceActive) {
           active.pause()
         } else if (active.paused) {
           active.play().catch(() => undefined)
         }
       }
     },
-    [isVisible]
+    [isVisible, voiceActive]
   )
 
   useEffect(() => {
@@ -129,7 +153,7 @@ export function SimulatorGuideHero({ guide }: { guide: PilotGuidePage }) {
       </div>
 
       {/* Desktop Mute & Replay Controls above grid (z-30 so header mega-menu backdrop blurs them) */}
-      <div className="pointer-events-auto absolute bottom-[192px] right-[26%] z-30 hidden items-center gap-2.5 lg:flex">
+      <div className="pointer-events-auto absolute bottom-[192px] right-[calc(26%+150px)] z-[35] hidden items-center gap-2.5 lg:flex">
         <button
           type="button"
           onClick={toggleMute}
