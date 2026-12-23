@@ -32,11 +32,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'Aviators Of Tomorrow | Best DGCA Pilot Ground School',
+    default: "Aviators Of Tomorrow — India's #1 DGCA Ground School",
     template: '%s | Aviators Of Tomorrow',
   },
   description:
-    'Clear DGCA CPL Ground Exams on your 1st attempt with Airline Captains in Dwarka Delhi & Live Online. Up to 100% Progressive Scholarship & 30 Hrs Simulator.',
+    "Aviators Of Tomorrow — India's #1 DGCA Ground School led by Airline Captains in Dwarka Delhi & Live Online. Call +91 93106 70588.",
   icons: {
     icon: '/images/aot-icon.webp',
     apple: '/images/aot-icon.webp',
@@ -49,15 +49,24 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: 'Aviators Of Tomorrow | DGCA Ground School & Cadet Pilot Prep',
+    title: "Aviators Of Tomorrow — India's #1 DGCA Ground School",
     description:
-      'India’s modern pilot training ground school led by Airline Captains with 10-student micro batches & up to 100% scholarship pathway.',
+      "Aviators Of Tomorrow — India's #1 DGCA Ground School. Call +91 93106 70588.",
+    images: [
+      {
+        url: '/images/og-banner.jpg',
+        width: 1200,
+        height: 630,
+        alt: "Aviators Of Tomorrow — India's #1 DGCA Ground School",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aviators Of Tomorrow | DGCA Pilot Ground School',
+    title: "Aviators Of Tomorrow — India's #1 DGCA Ground School",
     description:
-      'Clear DGCA CPL Ground Exams on your 1st attempt & prepare for Airline Cadet Pilot Programs.',
+      "Aviators Of Tomorrow — India's #1 DGCA Ground School. Call +91 93106 70588.",
+    images: ['/images/og-banner.jpg'],
   },
 }
 

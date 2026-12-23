@@ -22,7 +22,7 @@ export function buildRouteMetadata({ title, description, path, image }: RouteSeo
   const safeTitle = clampText(title, 60)
   const safeDescription = clampText(description, 155)
   const canonicalUrl = `${SITE_CONFIG.url}${path}`
-  const ogImage = image || '/opengraph-image'
+  const ogImage = image || '/images/og-banner.jpg'
 
   return {
     title: {
