@@ -250,8 +250,8 @@ export default function DograhVoiceWidget() {
   return (
     <>
       <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-2.5 md:bottom-6 md:right-6">
-        {!isHome ? (
-          callStatus === 'connecting' || callStatus === 'connected' ? (
+        <div className={isHome ? 'lg:hidden' : undefined}>
+          {callStatus === 'connecting' || callStatus === 'connected' ? (
             <div
               role="status"
               aria-live="polite"
@@ -329,8 +329,8 @@ export default function DograhVoiceWidget() {
                 </span>
               </span>
             </button>
-          )
-        ) : null}
+          )}
+        </div>
 
         <a
           href={whatsappUrl}
