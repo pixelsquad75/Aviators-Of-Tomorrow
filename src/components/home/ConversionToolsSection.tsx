@@ -477,8 +477,8 @@ export function ConversionToolsSection({
                   >
                     <option value={0}>Above 90% (₹70,000 Scholarship Off)</option>
                     <option value={1}>Above 80% to 90% (₹60,000 Off)</option>
-                    <option value={2}>Above 70% to 80% (₹50,000 Off)</option>
-                    <option value={3}>Above 60% to 70% (₹40,000 Off)</option>
+                    <option value={2}>Above 60% to 80% (₹50,000 Off)</option>
+                    <option value={3}>50% to 60% (₹40,000 Off)</option>
                     <option value={4}>Standard Admission (Base ₹2,90,000)</option>
                   </select>
                   <ChevronDown

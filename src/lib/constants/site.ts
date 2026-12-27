@@ -28,8 +28,8 @@ export const SITE_CONFIG = {
     tiers: [
       { label: 'Above 90% in Class XII', minPercent: 90, discountInr: 70000, netFeeInr: 220000 },
       { label: 'Above 80% to 90% in Class XII', minPercent: 80, discountInr: 60000, netFeeInr: 230000 },
-      { label: 'Above 70% to 80% in Class XII', minPercent: 70, discountInr: 50000, netFeeInr: 240000 },
-      { label: 'Above 60% to 70% in Class XII', minPercent: 60, discountInr: 40000, netFeeInr: 250000 },
+      { label: 'Above 60% to 80% in Class XII', minPercent: 60, discountInr: 50000, netFeeInr: 240000 },
+      { label: '50% to 60% in Class XII', minPercent: 50, discountInr: 40000, netFeeInr: 250000 },
     ],
   },
   airlines: ['IndiGo', 'Air India', 'Akasa Air', 'SpiceJet', 'Air India Express'],
